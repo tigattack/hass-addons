@@ -2,10 +2,10 @@
 
 ## 2.0.1 (2027-01-02)
 
-### 🧹 Miscellaneous Chores
+### 📦 Dependencies
 
-* **deps:** update smartctl_exporter to 0.15.0
-* **deps:** update the Home Assistant base image to 3.25
+* update smartctl_exporter to 0.15.0
+* update the Home Assistant base image to 3.25
 
 ## 2.0.0 (2026-08-02)
 
