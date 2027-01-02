@@ -1,14 +1,16 @@
-image: "ghcr.io/tigattack/app-node-exporter"
+image: ghcr.io/tigattack/app-node-exporter
 name: node exporter
-version: "2.0.1"
+version: 2.0.2
 slug: node_exporter
-description: Prometheus node_exporter - Exposes system statistics like CPU, memory, disk, and network usage in Prometheus metrics format
-url: "https://github.com/tigattack/hass-addons/tree/main/node_exporter"
+description: >-
+  Prometheus node_exporter - Exposes system statistics like CPU, memory, disk,
+  and network usage in Prometheus metrics format
+url: https://github.com/tigattack/hass-addons/tree/main/node_exporter
 arch:
   - amd64
   - aarch64
 init: false
-webui: "[PROTO:enable_tls]://[HOST]:[PORT:9100]"
+webui: '[PROTO:enable_tls]://[HOST]:[PORT:9100]'
 startup: services
 host_network: true
 host_pid: true
@@ -19,16 +21,16 @@ ports:
 ports_description:
   9100/tcp: Prometheus metrics endpoint (requires authentication if enabled)
 map:
-  - "ssl:ro"
+  - ssl:ro
 options:
   enable_basic_auth: false
-  basic_auth_user: ""
-  basic_auth_pass: ""
+  basic_auth_user: ''
+  basic_auth_pass: ''
   enable_tls: false
-  cert_file: ""
-  cert_key: ""
-  cmdline_extra_args: ""
-  log_level: "info"
+  cert_file: ''
+  cert_key: ''
+  cmdline_extra_args: ''
+  log_level: info
   collectors:
     arp: true
     bcache: false

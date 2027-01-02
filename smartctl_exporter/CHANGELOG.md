@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.2](https://github.com/tigattack/hass-addons/compare/smartctl_exporter-v2.0.1...smartctl_exporter-v2.0.2) (2027-01-02)
+
+
+### 👷 Continuous Integration
+
+* automate app releases with Release Please ([d3fc6b7](https://github.com/tigattack/hass-addons/commit/d3fc6b727464b6ec1ea6ceb2bc33309b9ba805a3))
+
 ## 2.0.1 (2027-01-02)
 
 ### 🧹 Miscellaneous Chores
