@@ -5,6 +5,9 @@
     ":configMigration",
     "helpers:pinGitHubActionDigests"
   ],
+  "ignorePresets": [":semanticPrefixFixDepsChoreOthers"],
+  "semanticCommitType": "deps",
+  "semanticCommitScope": null,
   "packageRules": [
     {
       "description": "Group Home Assistant base image updates",
