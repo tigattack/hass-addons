@@ -2,6 +2,13 @@
 
 <!-- https://keepachangelog.com -->
 
+## [2.0.1] - 2027-01-02
+
+Changed:
+
+- Update node_exporter to 1.13.1.
+- Update the Home Assistant base image to 3.25.
+
 ## [2.0.0] - 2026-08-02
 
 Changed:
