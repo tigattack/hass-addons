@@ -26,9 +26,8 @@
       "component": "node_exporter",
       "extra-files": [
         {
-          "type": "yaml",
-          "path": "config.yaml",
-          "jsonpath": "$.version"
+          "type": "generic",
+          "path": "config.yaml"
         }
       ]
     },
@@ -36,9 +35,8 @@
       "component": "smartctl_exporter",
       "extra-files": [
         {
-          "type": "yaml",
-          "path": "config.yaml",
-          "jsonpath": "$.version"
+          "type": "generic",
+          "path": "config.yaml"
         }
       ]
     }
