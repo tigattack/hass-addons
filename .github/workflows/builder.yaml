@@ -69,36 +69,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           APPS: ${{ steps.filter.outputs.changed_apps }}
-        run: |
-          versions='{}'
-          if [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
-            git cat-file -e "$BEFORE^{commit}"
-          fi
-
-          for app in $(jq -r '.[]' <<< "$APPS"); do
-            version=
-            previous=
-            for ext in json yml yaml; do
-              file="$app/config.$ext"
-              if [[ -f "$file" ]]; then
-                version=$(yq -e '.version' "$file")
-                break
-              fi
-            done
-            if [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
-              for ext in json yml yaml; do
-                file="$app/config.$ext"
-                if git cat-file -e "$BEFORE:$file" 2>/dev/null; then
-                  previous=$(git show "$BEFORE:$file" | yq -e '.version')
-                  break
-                fi
-              done
-            fi
-            if [[ -n "$version" && "$version" != "$previous" ]]; then
-              versions=$(jq -c --arg app "$app" --arg version "$version" '.[$app] = $version' <<< "$versions")
-            fi
-          done
-          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+        run: python3 .github/scripts/release-versions.py
 
   build-app:
     needs: init
