@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "simple",
+  "bootstrap-sha": "b9064b9e57b2480bdc6e993d48a9e0100bacabd3",
+  "include-component-in-tag": true,
+  "changelog-sections": [
+    { "type": "feat", "section": "✨ Features" },
+    { "type": "fix", "section": "🐛 Bug Fixes" },
+    { "type": "perf", "section": "⚡ Performance Improvements" },
+    { "type": "deps", "section": "📦 Dependencies" },
+    { "type": "revert", "section": "⏪ Reverts" },
+    { "type": "docs", "section": "📝 Documentation" },
+    { "type": "style", "section": "🎨 Styles" },
+    { "type": "chore", "section": "🧹 Miscellaneous Chores" },
+    { "type": "refactor", "section": "♻️ Code Refactoring" },
+    { "type": "test", "section": "✅ Tests" },
+    { "type": "build", "section": "🛠️ Build System" },
+    { "type": "ci", "section": "👷 Continuous Integration" }
+  ],
+  "packages": {
+    "node_exporter": {
+      "component": "node_exporter",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "config.yaml",
+          "jsonpath": "$.version"
+        }
+      ]
+    },
+    "smartctl_exporter": {
+      "component": "smartctl_exporter",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "config.yaml",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  }
+}

@@ -1,60 +1,65 @@
-# CHANGELOG
+# Changelog
 
-<!-- https://keepachangelog.com -->
+## 2.0.1 (2027-01-02)
 
-## [2.0.1] - 2027-01-02
+### 🧹 Miscellaneous Chores
 
-Changed:
+* **deps:** update smartctl_exporter to 0.15.0
+* **deps:** update the Home Assistant base image to 3.25
 
-- Update smartctl_exporter to 0.15.0.
-- Update the Home Assistant base image to 3.25.
+## 2.0.0 (2026-08-02)
 
-## [2.0.0] - 2026-08-02
+### ✨ Features
 
-Changed:
+* migrate from add-on packaging to app packaging
+* switch image naming to a single multi-arch image (`ghcr.io/tigattack/app-smartctl-exporter`)
+* remove `build.yaml` and move base image selection into `Dockerfile`
 
-- Migrated from add-on packaging to app packaging.
-- Switched image naming to a single multi-arch image (`ghcr.io/tigattack/app-smartctl-exporter`).
-- Removed `build.yaml` and moved base image selection into `Dockerfile`.
+## 1.2.0 (2025-11-14)
 
+### 🐛 Bug Fixes
 
-## [1.2.0] - 2025-11-14
+* correctly parse `smartctl_devices`
 
-Fixed:
+### ♻️ Code Refactoring
 
-- Correctly parse `smartctl_devices`
+* update launch scripts
 
-Changed:
+## 1.1.0 (2025-11-13)
 
-- Update launch scripts
+### ✨ Features
 
-## [1.1.0] - 2025-11-13
+* set startup type to service (starts before HASS Core)
 
-Changed:
+### ♻️ Code Refactoring
 
-- Set startup type to service (starts before HASS Core)
-- Refactor startup script to make better use of bashio
+* refactor startup script to make better use of bashio
 
-## [1.0.0] - 2025-11-12
+## 1.0.0 (2025-11-12)
 
-Changed:
+### 🧹 Miscellaneous Chores
 
-- Renamed add-on directory name in repository
-- Updated add-on description
-- Tweaked Dockerfile & build
+* rename the add-on directory in the repository
+* update the add-on description
 
-## [0.2.1] - 2025-11-10
+### 🛠️ Build System
 
-Changed:
+* tweak the Dockerfile and build
 
-- Updated documentation
+## 0.2.1 (2025-11-10)
 
-## [0.2.0] - 2025-11-10
+### 📝 Documentation
 
-Fixed:
+* update documentation
 
-- Use `full_access` to allow smartctl to access all disks
+## 0.2.0 (2025-11-10)
 
-## [0.1.0] - 2025-11-10
+### 🐛 Bug Fixes
 
-- Initial release
+* use `full_access` to allow smartctl to access all disks
+
+## 0.1.0 (2025-11-10)
+
+### ✨ Features
+
+* initial release
