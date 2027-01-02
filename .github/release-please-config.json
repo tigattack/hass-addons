@@ -3,6 +3,10 @@
   "release-type": "simple",
   "bootstrap-sha": "b9064b9e57b2480bdc6e993d48a9e0100bacabd3",
   "include-component-in-tag": true,
+  "separate-pull-requests": true,
+  "pull-request-title-pattern": "chore(${component}): release ${version}",
+  "component-no-space": true,
+  "always-update": true,
   "changelog-sections": [
     { "type": "feat", "section": "✨ Features" },
     { "type": "fix", "section": "🐛 Bug Fixes" },
