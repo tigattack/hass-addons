@@ -56,5 +56,4 @@ def release_versions(before, apps):
 
 if __name__ == "__main__":
     releases = release_versions(os.environ["BEFORE"], json.loads(os.environ["APPS"]))
-    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-        print(f"versions={json.dumps(releases, separators=(',', ':'))}", file=output)
+    print(f"versions={json.dumps(releases, separators=(',', ':'))}")

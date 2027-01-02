@@ -38,17 +38,17 @@ jobs:
         id: normalise
         run: |
           image=${{ steps.info.outputs.image }}
-          echo "image_name=${image##*/}" >> "$GITHUB_OUTPUT"
-          echo "registry_prefix=${image%/*}" >> "$GITHUB_OUTPUT"
+          echo "image_name=${image##*/}" | tee -a "$GITHUB_OUTPUT"
+          echo "registry_prefix=${image%/*}" | tee -a "$GITHUB_OUTPUT"
           version=${{ steps.info.outputs.version }}
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" | tee -a "$GITHUB_OUTPUT"
           name=${{ steps.info.outputs.name }}
-          echo "name=${name}" >> "$GITHUB_OUTPUT"
+          echo "name=${name}" | tee -a "$GITHUB_OUTPUT"
           description=${{ steps.info.outputs.description }}
-          echo "description=${description}" >> "$GITHUB_OUTPUT"
+          echo "description=${description}" | tee -a "$GITHUB_OUTPUT"
           url=${{ steps.info.outputs.url }}
           if [[ -n "$url" && "$url" != "null" ]]; then
-            echo "url=${url}" >> "$GITHUB_OUTPUT"
+            echo "url=${url}" | tee -a "$GITHUB_OUTPUT"
           fi
 
       - name: Prepare build matrix

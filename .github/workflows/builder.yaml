@@ -56,10 +56,10 @@ jobs:
           fi
 
           if [[ ${#changed_apps[@]} -gt 0 ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "changed_apps=$(jq -nc '$ARGS.positional' --args "${changed_apps[@]}")" >> "$GITHUB_OUTPUT"
+            echo "changed=true" | tee -a "$GITHUB_OUTPUT"
+            echo "changed_apps=$(jq -nc '$ARGS.positional' --args "${changed_apps[@]}")" | tee -a "$GITHUB_OUTPUT"
           else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "changed=false" | tee -a "$GITHUB_OUTPUT"
           fi
 
       - name: Find app version changes
@@ -69,7 +69,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           APPS: ${{ steps.filter.outputs.changed_apps }}
-        run: python3 .github/scripts/release-versions.py
+        run: python3 .github/scripts/release-versions.py | tee -a "$GITHUB_OUTPUT"
 
   build-app:
     needs: init
