@@ -76,6 +76,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check architecture version tag
+        if: inputs.publish
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ${{ matrix.image }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: bash .github/scripts/require-new-ghcr-tag.sh "$IMAGE" "$VERSION"
+
       - name: Build image
         uses: home-assistant/builder/actions/build-image@2026.06.0
         with:
@@ -100,9 +108,22 @@ jobs:
     if: inputs.publish
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       id-token: write
       packages: write
     steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check app version tag
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ${{ needs.prepare.outputs.registry_prefix }}/${{ needs.prepare.outputs.image_name }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: bash .github/scripts/require-new-ghcr-tag.sh "$IMAGE" "$VERSION"
+
       - name: Publish multi-arch manifest
         uses: home-assistant/builder/actions/publish-multi-arch-manifest@2026.06.0
         with:

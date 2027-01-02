@@ -18,9 +18,12 @@ jobs:
     outputs:
       changed: ${{ steps.filter.outputs.changed }}
       changed_apps: ${{ steps.filter.outputs.changed_apps }}
+      release_versions: ${{ steps.releases.outputs.versions || '{}' }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Get changed files
         id: changed_files
@@ -59,10 +62,51 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Find app version changes
+        id: releases
+        if: github.event_name == 'push' && steps.filter.outputs.changed == 'true'
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          APPS: ${{ steps.filter.outputs.changed_apps }}
+        run: |
+          versions='{}'
+          if [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+            git cat-file -e "$BEFORE^{commit}"
+          fi
+
+          for app in $(jq -r '.[]' <<< "$APPS"); do
+            version=
+            previous=
+            for ext in json yml yaml; do
+              file="$app/config.$ext"
+              if [[ -f "$file" ]]; then
+                version=$(yq -e '.version' "$file")
+                break
+              fi
+            done
+            if [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+              for ext in json yml yaml; do
+                file="$app/config.$ext"
+                if git cat-file -e "$BEFORE:$file" 2>/dev/null; then
+                  previous=$(git show "$BEFORE:$file" | yq -e '.version')
+                  break
+                fi
+              done
+            fi
+            if [[ -n "$version" && "$version" != "$previous" ]]; then
+              versions=$(jq -c --arg app "$app" --arg version "$version" '.[$app] = $version' <<< "$versions")
+            fi
+          done
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+
   build-app:
     needs: init
     if: needs.init.outputs.changed == 'true'
     name: Build ${{ matrix.app }}
+    concurrency:
+      group: builder-${{ matrix.app }}-${{ fromJSON(needs.init.outputs.release_versions)[matrix.app] || format('check-{0}', github.run_id) }}
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
@@ -74,5 +118,5 @@ jobs:
     uses: ./.github/workflows/build-app.yaml
     with:
       app: ${{ matrix.app }}
-      publish: ${{ github.event_name == 'push' }}
+      publish: ${{ fromJSON(needs.init.outputs.release_versions)[matrix.app] && true || false }}
     secrets: inherit
